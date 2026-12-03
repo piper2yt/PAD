@@ -46,6 +46,7 @@ Trabajamos con el dataset público de Kaggle **[Financial Transactions Dataset: 
 | **1** | ¿Cómo podemos predecir si una transacción específica es fraudulenta utilizando el historial transaccional previo y los patrones de comportamiento del cliente? | [`notebooks_preguntas/pregunta_1_prediccion_fraude/`](notebooks_preguntas/pregunta_1_prediccion_fraude/pregunta_1_prediccion_fraude.ipynb) |
 | **2** | ¿Cuál es el porcentaje total de las transacciones fraudulentas vs legítimas, cuál es el monto promedio por sucursal? | [`notebooks_preguntas/pregunta_2_fraude_y_sucursales/`](notebooks_preguntas/pregunta_2_fraude_y_sucursales/pregunta_2_fraude_y_sucursales.ipynb) |
 | **3** | Teniendo en cuenta los datos demográficos y el perfil financiero de un usuario, ¿qué límite de crédito le asignaría normalmente un banco, y qué usuarios tienen un límite excesivo o insuficiente en relación con esa cifra? | [`notebooks_preguntas/pregunta_3_limite_credito/`](notebooks_preguntas/pregunta_3_limite_credito/pregunta_3_limite_credito.ipynb) |
+| **4** | Análisis de transacciones, series de tiempo y consistencia. | [`notebooks_preguntas/pregunta_4_Transacciones_Series_Consistencia/`](notebooks_preguntas/pregunta_4_Transacciones_Series_Consistencia/pregunta_4_Transacciones_Series_Consistencia.ipynb) |
 | **Extra** | Exploración del pizarrón: series de tiempo (`2014-2019`), género vs. tipo de tarjeta (`Debit`/`Credit`) e ingreso anual vs. monto total transaccionado. | [`notebooks_preguntas/exploracion_pizarron/`](notebooks_preguntas/exploracion_pizarron/exploracion_relaciones_y_series.ipynb) |
 
 ---
@@ -73,6 +74,8 @@ PAD/
 │   │   └── pregunta_2_fraude_y_sucursales.ipynb    # Respuesta y gráficas para la Pregunta 2
 │   ├── pregunta_3_limite_credito/
 │   │   └── pregunta_3_limite_credito.ipynb         # Respuesta y estimación para la Pregunta 3
+│   ├── pregunta_4_Transacciones_Series_Consistencia/
+│   │   └── pregunta_4_Transacciones_Series_Consistencia.ipynb  # Transacciones, series de tiempo y consistencia (Pregunta 4)
 │   └── exploracion_pizarron/
 │       └── exploracion_relaciones_y_series.ipynb   # Exploración adicional y series de tiempo (2014-2019)
 ├── sql/
