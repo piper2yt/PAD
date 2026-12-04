@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lavanderia de Datos · Presentación</title>
+<style>
+:root {
+  --bg: #060A12; --ink: #EAF0F8; --muted: #8C9AB0; --muted2: #34415A; --faint: rgba(234,240,248,.07);
+  --line: rgba(234,240,248,.13); --card: rgba(255,255,255,.035); --card-line: rgba(255,255,255,.09);
+  --c-intro: #31D0C6; --c-p1: #F5A524; --c-p2: #FF5D73; --c-p3: #7D96FF; --c-p4: #C886FF; --c-ex: #9BE15D; --c-dash: #38BDF8;
+  --cut: #FF5D73; --ok: #31D0C6;
+  --f-head: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  --f-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --f-mono: "SF Mono", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+[data-who="intro"] { --pc: var(--c-intro); }
+[data-who="p1"]    { --pc: var(--c-p1); }
+[data-who="p2"]    { --pc: var(--c-p2); }
+[data-who="p3"]    { --pc: var(--c-p3); }
+[data-who="p4"]    { --pc: var(--c-p4); }
+[data-who="ex"]    { --pc: var(--c-ex); }
+[data-who="dash"]  { --pc: var(--c-dash); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { background: #060A12; color: var(--ink); font-family: var(--f-body); -webkit-font-smoothing: antialiased; user-select: none; }
+b, strong { font-weight: 650; }
+
+#stage { position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); transform: translate(-50%, -50%) scale(.5); }
+
+/* ---------- fondo ---------- */
+.bgfx { position: absolute; inset: 0; pointer-events: none; }
+.bgfx .grid { position: absolute; inset: -2px;
+  background-image: linear-gradient(var(--faint) 1px, transparent 1px), linear-gradient(90deg, var(--faint) 1px, transparent 1px);
+  background-size: 80px 80px; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 30%, transparent 80%); mask-image: radial-gradient(ellipse at 50% 45%, #000 30%, transparent 80%); }
+.bgfx .vign { position: absolute; inset: 0; transition: opacity 1s;
+  background: radial-gradient(ellipse at 50% 125%, color-mix(in oklab, var(--pc) 24%, transparent), transparent 62%); }
+
+/* ---------- diapositivas ---------- */
+.slide { position: absolute; inset: 0; padding: 112px 128px 140px; display: flex; flex-direction: column;
+  opacity: 0; visibility: hidden; transform: scale(1.03); filter: blur(8px);
+  transition: opacity .6s ease, transform .8s var(--ease), filter .6s ease, visibility 0s linear .8s; }
+.slide.active { opacity: 1; visibility: visible; transform: none; filter: none;
+  transition: opacity .6s ease .12s, transform .8s var(--ease) .12s, filter .6s ease .12s, visibility 0s; }
+.slide.back { transform: scale(.97); }
+
+.kicker { font-family: var(--f-mono); font-size: 20px; letter-spacing: .16em; text-transform: uppercase; color: var(--pc); font-weight: 600; }
+h1, h2 { font-family: var(--f-head); font-weight: 700; letter-spacing: -0.035em; line-height: 1.06; }
+h2.title { font-size: 58px; margin-top: 14px; max-width: 1640px; }
+.lede { font-size: 28px; color: var(--muted); margin-top: 14px; line-height: 1.4; }
+.qline { font-size: 22px; color: var(--muted); margin-top: 12px; padding-left: 16px; border-left: 3px solid var(--pc); line-height: 1.35; max-width: 1560px; }
+.body { position: relative; flex: 1; margin-top: 34px; min-height: 0; }
+.pc { color: var(--pc); }
+.mut { color: var(--muted); }
+.mono { font-family: var(--f-mono); }
+code { font-family: var(--f-mono); font-size: .82em; color: var(--pc); background: color-mix(in oklab, var(--pc) 12%, transparent); padding: .08em .4em; border-radius: 8px; }
+.num { font-variant-numeric: tabular-nums; }
+
+.card { background: var(--card); border: 1px solid var(--card-line); border-radius: 22px; padding: 28px 34px; }
+.card h3 { font-family: var(--f-mono); font-size: 18px; letter-spacing: .13em; text-transform: uppercase; color: var(--pc); font-weight: 600; margin-bottom: 12px; }
+.card p { font-size: 25px; line-height: 1.4; }
+.card p + p { margin-top: 10px; }
+.card .bn { font-size: 68px; font-weight: 700; line-height: 1; letter-spacing: -0.025em; }
+.card.hl { border-color: color-mix(in oklab, var(--pc) 55%, transparent); background: color-mix(in oklab, var(--pc) 9%, transparent); }
+.card .foot { font-size: 19px; color: var(--muted); margin-top: 14px; line-height: 1.4; }
+.row { display: flex; gap: 26px; }
+.col { display: flex; flex-direction: column; gap: 22px; }
+
+/* ---------- animaciones ---------- */
+.rise { opacity: 0; transform: translateY(30px); transition: opacity .75s ease var(--d, 0s), transform .95s var(--ease) var(--d, 0s); }
+.on .rise { opacity: 1; transform: none; }
+.frag { opacity: 0; transform: translateY(22px); transition: opacity .55s ease var(--d, 0s), transform .75s var(--ease) var(--d, 0s); }
+.frag.shown { opacity: 1; transform: none; }
+
+.gb, .gh, .pop { transform-box: fill-box; }
+.gb  { transform-origin: 50% 100%; transform: scaleY(0); transition: transform 1s var(--ease) var(--d, 0s); }
+.gh  { transform-origin: 0 50%;    transform: scaleX(0); transition: transform 1s var(--ease) var(--d, 0s); }
+.fd  { opacity: 0; transition: opacity .55s ease var(--d, 0s); }
+.dr  { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.5,0,.3,1) var(--d, 0s); }
+.pop { transform-origin: 50% 50%; transform: scale(0); opacity: 0; transition: transform .55s cubic-bezier(.2,.9,.3,1.4) var(--d, 0s), opacity .3s ease var(--d, 0s); }
+.on .gb, .on .gh { transform: none; }
+.on .fd { opacity: 1; }
+.on .dr { stroke-dashoffset: 0; }
+.on .pop { transform: none; opacity: 1; }
+
+/* ---------- gráficas svg ---------- */
+svg { overflow: visible; display: block; }
+.gl { stroke: var(--faint); stroke-width: 2; }
+.axis { stroke: var(--line); stroke-width: 2; }
+.tick { fill: var(--muted); font: 19px var(--f-mono); }
+.vlab { fill: var(--ink); font: 700 32px var(--f-head); }
+.xlab { fill: var(--ink); font: 600 23px var(--f-body); }
+.nlab { fill: var(--muted); font: 18px var(--f-mono); }
+.rl { fill: var(--ink); font: 22px var(--f-body); text-anchor: end; dominant-baseline: central; }
+.rl.hi { font-weight: 700; fill: var(--pc); }
+.vl { fill: var(--muted); font: 20px var(--f-mono); dominant-baseline: central; }
+.vl.hi { fill: var(--ink); font-weight: 700; }
+.ann { fill: var(--pc); font: 600 20px var(--f-mono); }
+.cap { font: 19px var(--f-mono); color: var(--muted); margin-bottom: 10px; letter-spacing: .04em; }
+.glow { filter: drop-shadow(0 0 12px color-mix(in oklab, var(--pc) 70%, transparent)); }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
+#hud .brand { position: absolute; top: 46px; left: 128px; display: flex; align-items: center; gap: 14px; font: 17px var(--f-mono); letter-spacing: .12em; color: var(--muted); text-transform: uppercase; transition: opacity .5s; }
+#hud .draft { font-size: 14px; color: var(--ok); border: 1px solid rgba(49,208,198,.45); background: rgba(49,208,198,.1); padding: 4px 10px; border-radius: 99px; letter-spacing: .08em; }
+#hud .chip { position: absolute; top: 38px; right: 128px; display: flex; align-items: center; gap: 14px; font-size: 21px; color: var(--muted);
+  padding: 10px 20px 10px 14px; border-radius: 99px; background: var(--card); border: 1px solid var(--card-line); transition: opacity .5s; }
+#hud .chip i { width: 14px; height: 14px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 16px var(--pc); transition: background-color .6s; }
+#hud .chip b { color: var(--ink); font-weight: 600; }
+#hud.top-off .chip, #hud.top-off .brand { opacity: 0; }
+#hud .count { position: absolute; bottom: 44px; right: 128px; font: 20px var(--f-mono); color: var(--muted); }
+#hud .dots { position: absolute; bottom: 52px; left: 128px; display: flex; gap: 8px; }
+#hud .dots i { width: 26px; height: 6px; border-radius: 6px; background: var(--line); transition: background-color .3s; }
+#hud .dots i.done { background: var(--pc); }
+#hud .prog { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--faint); }
+#hud .prog b { display: block; height: 100%; width: 0; background: var(--pc); box-shadow: 0 0 18px var(--pc); transition: width .8s var(--ease), background-color .8s; }
+
+/* ---------- portada ---------- */
+.s-cover { justify-content: center; padding-top: 100px; }
+.s-cover h1 { font-size: 96px; max-width: 1520px; margin-top: 24px; }
+.s-cover h1 em { font-style: normal; color: var(--pc); }
+.team { display: flex; flex-wrap: wrap; gap: 22px 36px; margin-top: 48px; font-size: 24px; color: var(--muted); max-width: 1500px; }
+.team span { display: flex; align-items: center; gap: 10px; }
+.team i { width: 11px; height: 11px; border-radius: 50%; }
+.cover-foot { position: absolute; left: 128px; right: 128px; bottom: 96px; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 24px; font-size: 22px; color: var(--muted); }
+
+/* ---------- embudo ---------- */
+.funnel { display: flex; flex-direction: column; gap: 38px; }
+.frow { display: grid; grid-template-columns: 360px 1fr; align-items: center; gap: 34px; }
+.frow .lab { font-size: 26px; line-height: 1.25; }
+.frow .lab small { display: block; font-size: 20px; color: var(--muted); margin-top: 4px; }
+.frow .track { position: relative; height: 84px; display: flex; }
+.frow .keep { height: 100%; background: var(--pc); border-radius: 10px; transform: scaleX(0); transform-origin: left; position: relative;
+  transition: transform 1.1s var(--ease) var(--d, 0s); box-shadow: 0 0 36px color-mix(in oklab, var(--pc) 32%, transparent); }
+.frow .keep b { position: absolute; left: 24px; top: 50%; transform: translateY(-50%); font: 700 38px var(--f-head); color: var(--bg); white-space: nowrap; }
+.frow .pct { align-self: center; margin-left: 22px; font: 22px var(--f-mono); color: var(--muted); }
+.on .frow .keep { transform: scaleX(1); }
+
+/* ---------- donut ---------- */
+.donut .seg { fill: none; stroke-width: 62; stroke-dasharray: 0 100; transition: stroke-dasharray 1.2s cubic-bezier(.3,.8,.2,1) var(--d); }
+.on .donut .seg { stroke-dasharray: var(--len) 100; }
+
+/* ---------- dashboard grid ---------- */
+.dash-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.kpi { padding: 24px 28px; }
+.kpi .tag { font: 600 16px var(--f-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.kpi .val { font: 800 58px/1.05 var(--f-head); margin-top: 10px; letter-spacing: -0.03em; }
+.kpi .sub { font-size: 20px; color: var(--muted); margin-top: 8px; }
+
+/* ---------- tabla ---------- */
+table.t { width: 100%; border-collapse: collapse; font-size: 23px; margin-top: 10px; }
+table.t th { text-align: left; font: 600 17px var(--f-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); padding: 14px 16px; border-bottom: 2px solid var(--line); }
+table.t td { padding: 16px; border-bottom: 1px solid var(--faint); }
+table.t td.mono { font-size: 19px; color: var(--muted); }
+table.t tr.best td { color: var(--pc); font-weight: 700; background: color-mix(in oklab, var(--pc) 8%, transparent); }
+.tag-st { display: inline-block; font: 600 15px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--pc); border: 1px solid color-mix(in oklab, var(--pc) 50%, transparent); padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+
+/* ---------- listas ---------- */
+.ul { list-style: none; }
+.ul li { font-size: 23px; line-height: 1.38; padding-left: 26px; position: relative; }
+.ul li + li { margin-top: 12px; }
+.ul li::before { content: ""; position: absolute; left: 0; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--pc); }
+
+/* ---------- vista general y ayuda ---------- */
+#ov { position: fixed; inset: 0; z-index: 50; background: rgba(4,7,13,.94); backdrop-filter: blur(8px); display: none; padding: 48px 56px; color: var(--ink); }
+#ov.open { display: block; }
+#ov h4 { font: 600 14px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #8C9AB0; margin-bottom: 24px; }
+#ov .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+#ov a { display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; font-size: 18px; color: #C9D3E2; text-decoration: none; cursor: pointer; border: 1px solid var(--faint); }
+#ov a span { font-family: var(--f-mono); color: var(--pc); min-width: 28px; }
+#ov a:hover, #ov a.cur { background: rgba(255,255,255,.08); color: #fff; border-color: var(--line); }
+#toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 60; background: rgba(20,24,32,.92); color: #DCE4EF; border: 1px solid rgba(255,255,255,.12);
+  padding: 12px 20px; border-radius: 99px; font: 14px -apple-system, "Segoe UI", sans-serif; transition: opacity .6s; pointer-events: none; white-space: nowrap; }
+#toast kbd { font: 600 12px var(--f-mono); background: rgba(255,255,255,.12); border-radius: 5px; padding: 2px 6px; margin: 0 2px; }
+#toast.off { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01s !important; transition-delay: 0s !important; } }
+</style>
+</head>
+<body>
+
+<div id="stage" data-who="intro">
+  <div class="bgfx"><div class="grid"></div><div class="vign"></div></div>
+
+  <!-- 1. PORTADA -->
+  <section class="slide s-cover" data-who="intro" data-label="Portada" data-title="Portada">
+    <div class="kicker rise" style="--d:.15s">Proyecto Final · Programación para el Análisis de Datos · Equipo Lavanderia de Datos</div>
+    <h1 class="rise" style="--d:.35s">Análisis de Transacciones Financieras y <em>Detección de Fraude</em></h1>
+    <p class="lede rise" style="--d:.55s">Limpieza de datos, análisis relacional y Machine Learning sobre 13.3 millones de operaciones bancarias.</p>
+    <div class="team rise" style="--d:.8s">
+      <span><i style="background:var(--c-p1)"></i>Gustavo Gael Pérez Jiménez</span>
+      <span><i style="background:var(--c-p2)"></i>Diego Barba Villalobos</span>
+      <span><i style="background:var(--c-p3)"></i>Alonso Ángel Gallardo Vargas</span>
+      <span><i style="background:var(--c-p4)"></i>Evelyn Sofía Ibáñez Martínez</span>
+      <span><i style="background:var(--c-ex)"></i>José Antonio Alvaro Zavala</span>
+      <span><i style="background:var(--c-dash)"></i>Sergio Murillo Adabache</span>
+    </div>
+    <div class="cover-foot rise" style="--d:1s">
+      <span>Dataset: Financial Transactions Dataset (Kaggle · 2010–2019) · Ventana analítica: 2014–2019</span>
+      <span>ITESO · Universidad Jesuita de Guadalajara</span>
+    </div>
+  </section>
+
+  <!-- 2. VOLUMEN Y MODELO RELACIONAL -->
+  <section class="slide" data-who="intro" data-label="Datos y relaciones" data-title="Volumen y Modelo Relacional">
+    <div class="kicker rise">Contexto de Datos · 5 archivos · 348 MB comprimidos</div>
+    <h2 class="title rise" style="--d:.1s">Volumen del dataset y ventana analítica (2014–2019)</h2>
+    <div class="body">
+      <div class="funnel">
+        <div class="frow">
+          <div class="lab rise" style="--d:.2s">Transacciones crudas<small>transactions_data.csv · 2010–2019</small></div>
+          <div class="track"><div class="keep" style="width:100%; --d:.3s"><b class="num" data-count="13305915" data-delay="300">0</b></div></div>
+        </div>
+        <div class="frow">
+          <div class="lab rise" style="--d:.35s">Con etiqueta supervisada<small>cruce con train_fraud_labels.json</small></div>
+          <div class="track"><div class="keep" style="width:67%; --d:.55s; opacity:.82"><b class="num" data-count="8914963" data-delay="550">0</b></div><span class="pct fd" style="--d:1.4s">67.0 %</span></div>
+        </div>
+        <div class="frow">
+          <div class="lab rise" style="--d:.5s">Ventana 2014–2019<small>70 meses · 2,000 clientes · 6,146 tarjetas</small></div>
+          <div class="track"><div class="keep" style="width:60.9%; --d:.8s; opacity:.68"><b class="num" data-count="8099785" data-delay="800">0</b></div><span class="pct fd" style="--d:1.6s">60.9 %</span></div>
+        </div>
+      </div>
+      <div class="row frag" data-step="1" style="margin-top:46px">
+        <div class="card" style="flex:1"><h3>Tablas del dataset</h3><p><code>transactions_data</code> (13.3 M), <code>cards_data</code> (6,146), <code>users_data</code> (2,000), catálogo <code>mcc_codes</code> y etiquetas de fraude.</p></div>
+        <div class="card" style="flex:1"><h3>Limpieza común</h3><p>Montos sin <code>$</code> a formato numérico, fechas a <code>datetime</code>, comercios <code>ONLINE</code> y recorte temporal <b>2014–2019</b>.</p></div>
+        <div class="card hl" style="flex:1"><h3>Llaves de cruce</h3><p>Relación entre tablas por <code>client_id</code>, <code>card_id</code>, <code>mcc</code> y <code>transaction_id</code> para responder las preguntas del proyecto.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PREGUNTA 1: MÉTRICAS DE EVALUACIÓN (GUSTAVO) -->
+  <section class="slide" data-who="p1" data-label="Métricas de evaluación" data-title="P1: Métricas (PR-AUC)">
+    <div class="kicker rise">Pregunta 1 · Evaluación ante desbalance extremo (0.16 % fraude)</div>
+    <h2 class="title rise" style="--d:.1s">¿Por qué usamos PR-AUC y qué mide cada métrica?</h2>
+    <p class="qline rise" style="--d:.18s">Con solo 1 fraude por cada 669 compras, la exactitud (Accuracy) engaña: decir siempre "legítima" da 99.84 % sin atrapar ni un robo.</p>
+    <div class="body" style="display:grid; grid-template-columns: 1fr 1fr; gap: 28px; align-content:start;">
+      <div class="card hl rise" style="--d:.25s">
+        <h3>PR-AUC ★ · Métrica principal</h3>
+        <p><b>Qué es:</b> Área bajo la curva <i>Precisión vs. Recall</i> (de 0 a 1).</p>
+        <p><b>Por qué la usamos:</b> Ignora los millones de compras legítimas y evalúa únicamente qué tan bien atrapamos el fraude real sin disparar falsas alarmas. Un modelo al azar saca <b>0.002</b>; nuestro Random Forest logra <b>0.721</b>.</p>
+      </div>
+      <div class="card rise" style="--d:.35s">
+        <h3>ROC-AUC · Referencia global</h3>
+        <p><b>Qué es:</b> Probabilidad de que el modelo asigne mayor riesgo a un fraude que a una compra legítima.</p>
+        <p><b>Por qué no basta sola:</b> Al haber 99.84 % de operaciones válidas, puede verse altísima (ej. <b>0.994</b> en Regresión Logística) aunque 7 de cada 10 alertas sean falsas.</p>
+      </div>
+      <div class="card frag" data-step="1">
+        <h3>Precisión · Calidad de la alerta</h3>
+        <p><b>Qué mide:</b> De cada 100 alertas que dispara el banco, cuántas son fraude real.</p>
+        <p><b>Impacto de negocio:</b> Protege la experiencia del cliente evitando bloquear tarjetas válidas por error (Random Forest: <b>66.6 %</b>).</p>
+      </div>
+      <div class="card frag" data-step="1" style="--d:.12s">
+        <h3>Recall (Sensibilidad) · Cobertura</h3>
+        <p><b>Qué mide:</b> De cada 100 fraudes reales ocurridos, cuántos logra detectar el modelo.</p>
+        <p><b>Impacto de negocio:</b> Reduce la pérdida monetaria directa del banco (Random Forest: <b>66.0 %</b>, 897 de 1,360 fraudes en 2019).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PREGUNTA 1: PREDICCIÓN DE FRAUDE (ACTUALIZADA CON RESULTADOS REALES · GUSTAVO) -->
+  <section class="slide" data-who="p1" data-label="Predicción de fraude" data-title="P1: Predicción de Fraude">
+    <div class="kicker rise">Pregunta 1 · Machine Learning · Resultados reales en Test futuro (2019)</div>
+    <h2 class="title rise" style="--d:.1s">Random Forest detecta 66 % del fraude con 0.06 % de falsas alarmas</h2>
+    <p class="qline rise" style="--d:.18s">¿Cómo podemos predecir si una transacción específica es fraudulenta utilizando el historial transaccional previo y los patrones de comportamiento del cliente?</p>
+    <div class="body" style="display:grid; grid-template-columns: 900px 1fr; gap: 56px; align-items:start;">
+      <div class="col">
+        <div class="card rise" style="--d:.25s">
+          <h3>Comparación de modelos vistos en clase · Test 2019 (777k tx)</h3>
+          <table class="t">
+            <thead><tr><th>Modelo</th><th>PR-AUC ★</th><th>ROC-AUC</th><th>Precisión</th><th>Recall</th></tr></thead>
+            <tbody>
+              <tr><td>Regresión logística</td><td class="num">0.264</td><td class="num">0.994</td><td class="num">29.5 %</td><td class="num">42.0 %</td></tr>
+              <tr><td>Árbol de decisión</td><td class="num">0.627</td><td class="num">0.970</td><td class="num">60.3 %</td><td class="num">66.1 %</td></tr>
+              <tr class="best"><td>Random Forest 🏆</td><td class="num">0.721</td><td class="num">0.999</td><td class="num">66.6 %</td><td class="num">66.0 %</td></tr>
+            </tbody>
+          </table>
+          <p class="mut" style="font-size:20px; margin-top:14px">★ Con solo <b>0.16 %</b> de fraude, <b>PR-AUC</b> mide el rendimiento real (azar = 0.002). Random Forest detecta <b>897 de 1,360</b> fraudes reales con solo <b>449</b> falsas alarmas en 775,979 compras legítimas.</p>
+        </div>
+        <div class="card hl frag" data-step="1">
+          <h3>Split temporal y blindaje anti-data leakage</h3>
+          <p>Entrenado en <b>2014–Ago 2018</b>, validado en <b>Sep–Dic 2018</b> y probado en <b>2019 completo</b>. Cada variable del historial usa solo compras previas (τ &lt; tᵢ); <code>card_on_dark_web</code> se descartó al ser 100 % "No".</p>
+        </div>
+      </div>
+      <div class="card rise" style="--d:.45s">
+        <h3>Top variables predictoras · Random Forest</h3>
+        <div id="ch-p1-imp"></div>
+        <p class="foot" style="color:var(--ink)">El <b class="pc">73.8 %</b> proviene del <b>historial previo del cliente</b> (ubicación habitual, tiempo entre compras, comercios conocidos y gasto en 24 h) y el <b style="color:var(--muted)">26.2 %</b> restante del <b>contexto actual y perfil estático</b> (compra en el extranjero, hora, monto, canal de pago, ingreso anual y límite de crédito).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PREGUNTA 2: PORCENTAJE DE FRAUDE Y MONTO PROMEDIO -->
+  <section class="slide" data-who="p2" data-label="Fraude y montos" data-title="P2: Fraude y Monto Promedio">
+    <div class="kicker rise">Pregunta 2 · Fraudulentas vs. legítimas y monto promedio</div>
+    <h2 class="title rise" style="--d:.1s">0.15 % de fraude y ticket promedio por giro comercial</h2>
+    <p class="qline rise" style="--d:.18s">¿Cuál es el porcentaje total de las transacciones fraudulentas vs. legítimas, y cuál es el monto promedio por sucursal?</p>
+    <div class="body" style="display:grid; grid-template-columns: 500px 1fr; gap: 64px; align-items:center;">
+      <div>
+        <div style="position:relative; width:460px">
+          <svg class="donut" width="460" height="460" viewBox="0 0 460 460" id="ch-p2-donut"></svg>
+          <div style="position:absolute; inset:0; display:grid; place-items:center; text-align:center">
+            <div><div class="num pc" style="font:800 78px/1 var(--f-head)" data-count="0.15" data-dec="2" data-suf=" %" data-delay="500">0</div><div class="mut" style="font-size:22px; margin-top:8px">13,332 fraudes<br>de 8.91 M etiquetadas</div></div>
+          </div>
+        </div>
+        <p class="mut rise" style="--d:.6s; font-size:20px; margin-top:22px; line-height:1.4">El notebook reporta <b style="color:var(--ink)">0.10 %</b> porque divide entre las 13.3 M, incluidas 4.4 M sin etiqueta.</p>
+      </div>
+      <div class="col">
+        <div class="card rise" style="--d:.35s">
+          <h3>Ticket promedio por giro comercial (USD · compras legítimas)</h3>
+          <div id="ch-p2-bar"></div>
+        </div>
+        <div class="card hl frag" data-step="1">
+          <h3>Lectura</h3>
+          <p>Los cruceros cobran más del doble por compra que cualquier otro giro. El volumen diario está en supermercados (<b>1.55 M</b> compras, ticket <b>$26.32</b>) y gasolineras (<b>$45.59</b>). Pendiente: promedio por sucursal (<code>merchant_id</code>).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PREGUNTA 3: LÍMITE DE CRÉDITO -->
+  <section class="slide" data-who="p3" data-label="Límite de crédito" data-title="P3: Límite de Crédito">
+    <div class="kicker rise">Pregunta 3 · Perfil financiero vs. límite asignado</div>
+    <h2 class="title rise" style="--d:.1s">¿Qué clientes tienen un límite excesivo o insuficiente?</h2>
+    <p class="qline rise" style="--d:.18s">Teniendo en cuenta los datos demográficos y el perfil financiero de un usuario, ¿qué límite de crédito le asignaría normalmente un banco, y quiénes tienen un límite excesivo o insuficiente?</p>
+    <div class="body" style="display:grid; grid-template-columns: 960px 1fr; gap: 56px; align-items:start;">
+      <div class="card rise" style="--d:.25s">
+        <h3>Clasificación vs. límite esperado (regresión lineal · margen ±20 %)</h3>
+        <div id="ch-p3-bar"></div>
+        <p class="foot">Base: 1,313 clientes con tarjeta de crédito. Otros 687 no tienen límite que comparar.</p>
+      </div>
+      <div class="col">
+        <div class="card rise" style="--d:.45s"><h3>Criterio de negocio</h3><p>Límite = suma de las <b>tarjetas de crédito</b> de cada cliente (sin débito ni prepago), modelado con ingreso, deuda, <code>credit_score</code>, edad y número de tarjetas.</p></div>
+        <div class="card hl frag" data-step="1">
+          <h3>Qué explica el límite (correlación)</h3>
+          <div id="ch-p3-cor"></div>
+          <p class="foot" style="color:var(--ink)">Los insuficientes más extremos tienen tarjetas con límite de $0: conviene revisarlos aparte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PREGUNTA 4: SERIES DE TIEMPO -->
+  <section class="slide" data-who="p4" data-label="Series de tiempo" data-title="P4: Series de Tiempo">
+    <div class="kicker rise">Pregunta 4 · Transacciones y series de tiempo 2014–2019</div>
+    <h2 class="title rise" style="--d:.1s">Actividad estable: unos $5 M y 115 mil operaciones al mes</h2>
+    <p class="qline rise" style="--d:.18s">¿Cómo evolucionan mensualmente el volumen y el monto total de las transacciones en la ventana de 5 años (2014–2019)?</p>
+    <div class="body" style="display:grid; grid-template-columns: 1040px 1fr; gap: 52px; align-items:start;">
+      <div class="card rise" style="--d:.25s">
+        <h3>Flujo mensual transaccionado 2014–2019 ($M USD)</h3>
+        <div id="ch-p4-line"></div>
+        <p class="foot">Serie reconstruida del gráfico del notebook; los meses que imprime coinciden con un error menor a 0.2 %.</p>
+      </div>
+      <div class="col">
+        <div class="card rise" style="--d:.45s"><h3>Promedio mensual</h3><div class="bn num" data-count="4.95" data-dec="2" data-pre="$" data-suf=" M" data-delay="600">0</div><p class="mut" style="margin-top:12px">115,711 operaciones al mes · pico en diciembre de 2015 con 119,396.</p></div>
+        <div class="card hl frag" data-step="1"><h3>Febrero: menos días, no menos consumo</h3><p>Febrero tiene <b class="pc">9 %</b> menos operaciones que el resto de los meses, pero por día solo <b class="pc">1 %</b> menos. La caída es del calendario.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PREGUNTA 4: TARJETAS Y CONSISTENCIA -->
+  <section class="slide" data-who="p4" data-label="Tarjetas y consistencia" data-title="P4: Tarjetas y Consistencia">
+    <div class="kicker rise">Pregunta 4 · Género, tipo de tarjeta y consistencia ingreso vs. gasto</div>
+    <h2 class="title rise" style="--d:.1s">El débito duplica al crédito y 45 % de los clientes gasta más de lo que declara ganar</h2>
+    <p class="qline rise" style="--d:.18s">¿Quiénes hacen más transacciones (hombres/mujeres), con qué tipo de tarjeta (Debit / Credit), y concuerda el ingreso del cliente con su monto transaccionado?</p>
+    <div class="body" style="display:grid; grid-template-columns: 1040px 1fr; gap: 52px; align-items:start;">
+      <div class="card rise" style="--d:.25s">
+        <h3>Operaciones por género y tipo de tarjeta · 2014–2019</h3>
+        <div id="ch-p4-gen"></div>
+        <p class="foot">Mujeres: 51.35 % de las operaciones · Hombres: 48.65 %.</p>
+      </div>
+      <div class="col">
+        <div class="card rise" style="--d:.45s"><h3>Ticket promedio</h3><p>Crédito <b>≈ $55</b> · Débito <b>≈ $39</b> · Prepago <b>≈ $21–23</b>. El tipo de tarjeta separa más que el género.</p></div>
+        <div class="card hl frag" data-step="1"><h3>Ingreso vs. gasto</h3><div class="bn num pc" data-count="44.9" data-dec="1" data-suf=" %" data-delay="200">0</div><p style="margin-top:12px"><b>546 de 1,216</b> clientes gastan al año más que su ingreso declarado (correlación 0.455). Ingresos de $1 a $4 inflan este ratio.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. EXTRA: EXPLORACIÓN DEL PIZARRÓN -->
+  <section class="slide" data-who="ex" data-label="Exploración del pizarrón" data-title="Extra: Exploración del Pizarrón">
+    <div class="kicker rise">Extra · Exploración del pizarrón · Random Forest e Isolation Forest</div>
+    <h2 class="title rise" style="--d:.1s">El ingreso pesa más que el género y 37 clientes salen del patrón</h2>
+    <p class="qline rise" style="--d:.18s">¿Qué variables definen mejor el tipo de tarjeta (débito vs. crédito) y qué clientes muestran anomalías entre su ingreso declarado y su gasto anual?</p>
+    <div class="body" style="display:grid; grid-template-columns: 960px 1fr; gap: 56px; align-items:start;">
+      <div class="card rise" style="--d:.25s">
+        <h3>Importancia de variables · débito vs. crédito (aprox.)</h3>
+        <div id="ch-ex-imp"></div>
+        <p class="foot">Accuracy <b style="color:var(--ink)">0.545</b> · F1 macro <b style="color:var(--ink)">0.484</b>. Decir siempre "débito" acierta ≈ 0.67: el modelo todavía no supera esa referencia.</p>
+      </div>
+      <div class="col">
+        <div class="card rise" style="--d:.45s"><h3>Isolation Forest · ingreso vs. gasto</h3><div class="bn num pc" data-count="37" data-delay="600">0</div><p class="mut" style="margin-top:12px">clientes atípicos (3 %) de 1,216; 1,179 se mantienen consistentes.</p></div>
+        <div class="card hl frag" data-step="1"><h3>Dos perfiles atípicos</h3><p><b>Sobregasto:</b> el cliente 1098 gana $34,456 y gasta $146,329 al año (4.25×).</p><p><b>Subutilización:</b> el cliente 1156 gana $280,199 y gasta 0.39× su ingreso.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. DASHBOARD EJECUTIVO (SOLO ACTUALIZADA LA SECCIÓN DE P1 · GUSTAVO) -->
+  <section class="slide" data-who="dash" data-label="Vista consolidada" data-title="Dashboard Ejecutivo">
+    <div class="kicker rise">Dashboard Ejecutivo · Vista consolidada</div>
+    <h2 class="title rise" style="--d:.1s">Resumen integral de hallazgos · Lavanderia de Datos</h2>
+    <div class="body col" style="gap:28px">
+      <div class="dash-grid rise" style="--d:.2s">
+        <div class="card kpi"><div class="tag">P1 · PR-AUC Random Forest</div><div class="val pc num" style="color:var(--c-p1)" data-count="0.721" data-dec="3" data-delay="300">0</div><div class="sub">66.0 % recall · 0.06 % falsas alarmas</div></div>
+        <div class="card kpi"><div class="tag">P2 · Tasa de fraude real</div><div class="val num" style="color:var(--c-p2)" data-count="0.15" data-dec="2" data-suf=" %" data-delay="450">0</div><div class="sub">13,332 de 8.91 M etiquetadas</div></div>
+        <div class="card kpi"><div class="tag">P3 · Límite desalineado</div><div class="val num" style="color:var(--c-p3)" data-count="71" data-suf=" %" data-delay="600">0</div><div class="sub">41 % bajo · 30 % excesivo (1,313)</div></div>
+        <div class="card kpi"><div class="tag">P4 · Gasto mayor al ingreso</div><div class="val num" style="color:var(--c-p4)" data-count="44.9" data-dec="1" data-suf=" %" data-delay="750">0</div><div class="sub">37 atípicos (3 %) vía Isolation Forest</div></div>
+      </div>
+      <div class="row rise" style="--d:.5s; flex:1">
+        <div class="card hl" style="flex:1">
+          <h3>Recomendaciones para el banco</h3>
+          <p><b>1. Motor antifraude:</b> desplegar <b>Random Forest</b> (PR-AUC 0.721 en 2019), que detecta 897 de 1,360 fraudes reales con solo 449 falsas alarmas apoyándose en el historial del cliente (73.8 % del peso).</p>
+          <p><b>2. Líneas de crédito:</b> revisar 540 clientes bajo lo esperado (separando los de límite $0) y 393 por encima; el ingreso es lo que más explica el límite.</p>
+          <p><b>3. Auditoría de gasto:</b> revisar los 37 perfiles atípicos y limpiar ingresos de $1 a $4 antes de usar el ratio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="brand">Lavanderia de Datos <span class="draft">Datos del repositorio PAD</span></div>
+    <div class="chip"><i></i><b class="who">Contexto</b><span class="sec"></span></div>
+    <div class="dots"></div>
+    <div class="count"></div>
+    <div class="prog"><b></b></div>
+  </div>
+</div>
+
+<div id="ov"><h4>Todas las diapositivas · click para ir · O o Esc para cerrar</h4><div class="cols"></div></div>
+<div id="toast"><kbd>F</kbd> pantalla completa · <kbd>→</kbd> o click avanzar · <kbd>←</kbd> regresar · <kbd>O</kbd> ver todas</div>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const NOMBRES = { intro: 'Contexto', p1: 'Gustavo', p2: 'Diego Barba', p3: 'Ángel', p4: 'Sofía', ex: 'José', dash: 'Sergio' };
+
+function hbars(el, d, o) {
+  const W = o.w, LW = o.labelW, R = o.right ?? 110, T = 16, H = T + d.length * o.rowH;
+  const x = v => LW + (W - LW - R) * v / o.max;
+  let s = '';
+  d.forEach((r, i) => {
+    const yc = T + i * o.rowH + o.rowH / 2, bh = o.rowH * .58, dl = (.25 + i * .08).toFixed(2);
+    const col = r.c || (r.hi ? 'var(--pc)' : 'var(--muted2)');
+    s += `<text class="rl${r.hi ? ' hi' : ''}" x="${LW - 16}" y="${yc}">${r.k}</text>
+      <rect class="gh" style="--d:${dl}s; fill:${col}" x="${LW}" y="${yc - bh / 2}" width="${Math.max(x(r.v) - LW, 4)}" height="${bh}" rx="6"/>
+      <text class="vl fd${r.hi ? ' hi' : ''}" style="--d:${(+dl + .45).toFixed(2)}s" x="${Math.max(x(r.v), LW + 4) + 12}" y="${yc}">${o.vf(r.v)}</text>`;
+  });
+  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+}
+
+function vbars(el, d, o) {
+  const W = o.w, H = o.h, top = 50, base = H - 80, L = 60, n = d.length, gap = 46, bw = (W - L - gap * (n - 1)) / n;
+  const y = v => base - (base - top) * v / o.max, x = i => L + i * (bw + gap);
+  let s = '';
+  for (let v = 0; v <= o.max; v += o.tick)
+    s += `<line class="gl" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${L - 12}" y="${y(v) + 6}" text-anchor="end">${v}%</text>`;
+  d.forEach((r, i) => {
+    const dl = (.3 + i * .18).toFixed(2);
+    s += `<rect class="gb" style="--d:${dl}s; fill:${r.c || 'var(--pc)'}" x="${x(i)}" y="${y(r.v)}" width="${bw}" height="${base - y(r.v)}" rx="10"/>
+      <text class="vlab fd" style="--d:${(+dl + .5).toFixed(2)}s" x="${x(i) + bw / 2}" y="${y(r.v) - 14}" text-anchor="middle">${r.v.toFixed(1)}%</text>
+      <text class="xlab" x="${x(i) + bw / 2}" y="${base + 36}" text-anchor="middle">${r.k}</text>
+      <text class="nlab" x="${x(i) + bw / 2}" y="${base + 66}" text-anchor="middle">${r.n}</text>`;
+  });
+  s += `<line class="axis" x1="${L}" x2="${W}" y1="${base}" y2="${base}"/>`;
+  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+}
+
+function donut(el, d) {
+  const r = 175, cx = 230, cy = 230; let acc = 0, s = `<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none; stroke:var(--faint); stroke-width:62"/>`;
+  d.forEach((p, i) => {
+    s += `<circle class="seg" pathLength="100" cx="${cx}" cy="${cy}" r="${r}" transform="rotate(${acc * 3.6 - 90} ${cx} ${cy})"
+      style="stroke:${p.c}; --len:${p.v}; --d:${(.25 + i * .3).toFixed(2)}s${p.glow ? '; filter:drop-shadow(0 0 14px var(--pc))' : ''}"/>`;
+    acc += p.v;
+  });
+  el.innerHTML = s;
+}
+
+function lineChart(el, vals, o) {
+  const W = 960, H = 440, L = 80, T = 40, base = H - 60, max = o.max, min = o.min;
+  const x = i => L + i * (W - L - 20) / (vals.length - 1), y = v => base - (base - T) * (v - min) / (max - min);
+  let s = '';
+  o.ticks.forEach(v => s += `<line class="gl" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${L - 12}" y="${y(v) + 6}" text-anchor="end">$${v.toFixed(1)}M</text>`);
+  for (let i = 0; i < vals.length; i += 12) s += `<line class="axis" x1="${x(i)}" x2="${x(i)}" y1="${base}" y2="${base + 8}"/><text class="tick" x="${x(i)}" y="${base + 34}" text-anchor="${i ? 'middle' : 'start'}">${2014 + i / 12}</text>`;
+  const path = vals.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+  s += `<path class="dr glow" pathLength="1" style="--d:.3s; fill:none; stroke:var(--pc); stroke-width:4; stroke-linejoin:round" d="${path}"/>`;
+  o.mark.forEach((i, k) => {
+    s += `<circle class="pop" style="--d:${(1.2 + k * .1).toFixed(2)}s; fill:var(--bg); stroke:var(--pc); stroke-width:4" cx="${x(i)}" cy="${y(vals[i])}" r="8"/>`;
+  });
+  const f = o.mark[2];
+  s += `<text class="ann fd" style="--d:1.9s" x="${x(f) + 16}" y="${y(vals[f]) + 6}">Febrero</text>`;
+  s += `<line class="axis" x1="${L}" x2="${W}" y1="${base}" y2="${base}"/>`;
+  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+}
+
+/* Datos reales Pregunta 1 (Random Forest · Test 2019 · Gustavo) */
+hbars($('#ch-p1-imp'), [
+  { k: 'Sorpresa extranjera', v: 14.0, hi: 1 },
+  { k: 'Riesgo del giro (MCC)', v: 12.2, hi: 1 },
+  { k: 'Compra en extranjero', v: 7.1, hi: 1 },
+  { k: 'Cambio de estado', v: 5.0 },
+  { k: 'Tiempo desde última tx', v: 4.0 },
+  { k: 'Comercio ya visitado', v: 3.3 },
+  { k: 'Sorpresa canal Online', v: 3.2 },
+  { k: 'Gasto últimas 24 h', v: 3.0 }
+], { w: 635, labelW: 255, rowH: 52, max: 15.5, right: 85, vf: v => v.toFixed(1) + ' %' });
+
+/* Datos reales del repositorio PAD (notebooks de las preguntas 2, 3, 4 y exploración) */
+donut($('#ch-p2-donut'), [{ v: 0.15, c: 'var(--pc)', glow: 1 }, { v: 99.85, c: '#2A3346' }]);
+
+hbars($('#ch-p2-bar'), [
+  { k: 'Cruceros', v: 1817.73, hi: 1 },
+  { k: 'Productos metálicos', v: 831.11 },
+  { k: 'Tambores de acero', v: 820.14 },
+  { k: 'Estructuras metálicas', v: 815.64 },
+  { k: 'Aerolíneas', v: 737.12 },
+  { k: 'Hospitales', v: 726.34 },
+  { k: 'Supermercados', v: 26.32 }
+], { w: 1000, labelW: 270, rowH: 50, max: 1900, right: 130, vf: v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2 }) });
+
+vbars($('#ch-p3-bar'), [
+  { k: 'Insuficiente', v: 41.1, n: '540 clientes', c: '#31D0C6' },
+  { k: 'Dentro del margen', v: 28.9, n: '380 clientes', c: 'var(--pc)' },
+  { k: 'Excesivo', v: 29.9, n: '393 clientes', c: '#FF5D73' }
+], { w: 880, h: 470, max: 50, tick: 10 });
+
+hbars($('#ch-p3-cor'), [
+  { k: 'Ingreso anual', v: .56, hi: 1 },
+  { k: 'Núm. de tarjetas', v: .35 },
+  { k: 'Deuda total', v: .18 },
+  { k: 'Edad', v: .12 },
+  { k: 'Score crediticio', v: .09 }
+], { w: 560, labelW: 210, rowH: 44, max: .6, right: 70, vf: v => v.toFixed(2) });
+
+const MONTO = [4.992,4.546,4.979,4.837,4.919,4.828,4.94,5.014,4.795,4.959,4.834,4.989,4.949,4.53,5.084,4.891,5.086,4.948,5.087,5.042,4.928,5.05,4.826,5.117,5.065,4.616,5.062,4.867,5.019,5.01,5.126,5.077,4.91,5.095,4.966,5.049,4.999,4.637,5.084,4.915,5.1,4.947,5.118,5.008,4.905,5.039,4.87,5.026,5.047,4.594,5.077,4.92,5.017,4.939,5.111,5.082,4.885,5.037,4.918,5.019,5.011,4.544,5.087,4.92,5.052,4.961,5.043,5.028,4.85,4.99];
+lineChart($('#ch-p4-line'), MONTO, { min: 4.4, max: 5.2, ticks: [4.4, 4.6, 4.8, 5.0, 5.2], mark: [1, 13, 25, 37, 49, 61] });
+
+hbars($('#ch-p4-gen'), [
+  { k: 'Mujeres · Débito', v: 2607243, c: '#C886FF', hi: 1 },
+  { k: 'Hombres · Débito', v: 2466062, c: '#C886FF', hi: 1 },
+  { k: 'Mujeres · Crédito', v: 1268917, c: '#7A5A9E' },
+  { k: 'Hombres · Crédito', v: 1203577, c: '#7A5A9E' },
+  { k: 'Mujeres · Prepago', v: 283349 },
+  { k: 'Hombres · Prepago', v: 270637 }
+], { w: 960, labelW: 270, rowH: 62, max: 2700000, right: 130, vf: v => (v / 1e6).toFixed(2) + ' M' });
+
+hbars($('#ch-ex-imp'), [
+  { k: 'Ingreso anual', v: .56, hi: 1 },
+  { k: 'Edad', v: .33 },
+  { k: 'Giro (MCC)', v: .11 },
+  { k: 'Género', v: .01 }
+], { w: 880, labelW: 220, rowH: 78, max: .6, right: 110, vf: v => '≈ ' + v.toFixed(2) });
+
+/* Motor de diapositivas */
+const stage = $('#stage'), slides = $$('.slide'), hud = $('#hud');
+let cur = 0, step = 0;
+const maxStep = s => Math.max(0, ...$$('[data-step]', s).map(e => +e.dataset.step));
+function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%, -50%) scale(${k})`; }
+addEventListener('resize', fit); fit();
+
+const fmt = (v, dec, suf, pre = '') => pre + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
+function contar(el) {
+  if (el._run) return; el._run = true;
+  const fin = +el.dataset.count, dec = +(el.dataset.dec || 0), suf = el.dataset.suf || '', pre = el.dataset.pre || '';
+  const espera = +(el.dataset.delay || 150), dur = 1200;
+  el.textContent = fmt(0, dec, suf, pre);
+  el._t = setTimeout(() => {
+    const t0 = performance.now();
+    const tick = () => {
+      if (!el._run) return;
+      const p = Math.min(1, (performance.now() - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(fin * e, dec, suf, pre);
+      if (p < 1) requestAnimationFrame(tick); else el.textContent = fmt(fin, dec, suf, pre);
+    };
+    requestAnimationFrame(tick);
+  }, espera);
+}
+function reiniciar(el) { el._run = false; clearTimeout(el._t); el.textContent = fmt(0, +(el.dataset.dec || 0), el.dataset.suf || '', el.dataset.pre || ''); }
+
+function pasos() {
+  const s = slides[cur], m = maxStep(s);
+  $$('[data-step]', s).forEach(e => e.classList.toggle('shown', +e.dataset.step <= step));
+  $$('[data-count]', s).forEach(el => { const c = el.closest('[data-step]'); if (!c || c.classList.contains('shown')) contar(el); else reiniciar(el); });
+  $('.dots', hud).innerHTML = m ? Array.from({ length: m }, (_, i) => `<i class="${i < step ? 'done' : ''}"></i>`).join('') : '';
+}
+
+function ir(n, alPaso = 0, atras = false) {
+  n = Math.max(0, Math.min(slides.length - 1, n));
+  const viejo = slides[cur], s = slides[n];
+  if (viejo !== s) {
+    viejo.classList.remove('active'); viejo.classList.toggle('back', atras);
+    setTimeout(() => { if (!viejo.classList.contains('active')) { viejo.classList.remove('on', 'back'); $$('[data-count]', viejo).forEach(reiniciar); $$('[data-step]', viejo).forEach(e => e.classList.remove('shown')); } }, 800);
+  }
+  cur = n; step = Math.min(alPaso, maxStep(s));
+  s.classList.remove('on'); $$('[data-count]', s).forEach(reiniciar);
+  s.classList.add('active');
+  stage.dataset.who = s.dataset.who; hud.dataset.who = s.dataset.who;
+  $('.who', hud).textContent = NOMBRES[s.dataset.who];
+  $('.sec', hud).textContent = s.dataset.label;
+  hud.classList.toggle('top-off', s.matches('.s-cover'));
+  $('.count', hud).textContent = `${cur + 1} / ${slides.length}`;
+  $('.prog b', hud).style.width = ((cur + 1) / slides.length * 100) + '%';
+  void s.offsetWidth;
+  setTimeout(() => { if (slides[cur] === s) { s.classList.add('on'); pasos(); } }, 60);
+  $$('#ov a').forEach((a, i) => a.classList.toggle('cur', i === cur));
+}
+const siguiente = () => { if (step < maxStep(slides[cur])) { step++; pasos(); } else if (cur < slides.length - 1) ir(cur + 1); };
+const anterior = () => { if (step > 0) { step--; pasos(); } else if (cur > 0) ir(cur - 1, 99, true); };
+
+const ov = $('#ov');
+$('.cols', ov).innerHTML = slides.map((s, i) => `<a data-who="${s.dataset.who}" data-i="${i}"><span>${i + 1}</span>${s.dataset.title}</a>`).join('');
+$$('a', ov).forEach(a => a.addEventListener('click', e => { e.stopPropagation(); ov.classList.remove('open'); ir(+a.dataset.i); }));
+
+addEventListener('keydown', e => {
+  if (e.key === 'o' || e.key === 'O' || (e.key === 'Escape' && ov.classList.contains('open'))) { ov.classList.toggle('open'); return; }
+  if (ov.classList.contains('open')) return;
+  if (['ArrowRight', 'ArrowDown', ' ', 'Enter', 'PageDown'].includes(e.key)) { e.preventDefault(); siguiente(); }
+  else if (['ArrowLeft', 'ArrowUp', 'Backspace', 'PageUp'].includes(e.key)) { e.preventDefault(); anterior(); }
+  else if (e.key === 'f' || e.key === 'F') { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (err) {} }
+});
+addEventListener('click', e => { if (ov.classList.contains('open')) { if (e.target === ov) ov.classList.remove('open'); return; } siguiente(); });
+addEventListener('contextmenu', e => { e.preventDefault(); anterior(); });
+setTimeout(() => $('#toast').classList.add('off'), 5000);
+ir(0);
+}
+</script>
+</body>
+</html>
